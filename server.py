@@ -32,7 +32,10 @@ AGENTS = {
 }
 
 app = FastAPI(title="Agent bench")
-app.add_middleware(TrustedHostMiddleware, allowed_hosts=["127.0.0.1", "localhost", "testserver"])
+allowed_hosts = ["127.0.0.1", "localhost", "testserver"]
+if os.environ.get("VERCEL"):
+    allowed_hosts += ["*.vercel.app"]
+app.add_middleware(TrustedHostMiddleware, allowed_hosts=allowed_hosts)
 busy = threading.Lock()  # one run or benchmark at a time: they share files
 state = {"kind": None, "agent": None, "live": None, "result": None, "log": [], "error": None}
 outputs = {}
