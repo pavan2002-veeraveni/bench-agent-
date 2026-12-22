@@ -13,7 +13,7 @@ import pathlib
 import time
 from dataclasses import dataclass, field
 
-DEFAULT_MODEL = os.environ.get("AGENT_MODEL", "gpt-6-luna")
+DEFAULT_MODEL = os.environ.get("AGENT_MODEL", "gpt-4o-mini")
 
 # Fixes that can be switched on one by one so their effect can be measured.
 GUARDS = ("schema_hint", "list_tools", "dedupe", "require_observation", "restate_goal")

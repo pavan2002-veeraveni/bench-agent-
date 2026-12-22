@@ -23,7 +23,7 @@ export OPENAI_API_KEY=...        # PowerShell: $env:OPENAI_API_KEY="..."
 python -m pytest -q              # offline, needs no key
 ```
 
-The default model is `gpt-6-luna` (the starter's `gpt-4o-mini` shuts down on 14 January 2027).
+The default model is `gpt-4o-mini` via OpenAI (note: OpenAI retires `gpt-4o-mini` on 14 January 2027).
 Override it with `AGENT_MODEL`. For an OpenAI-compatible provider also set `OPENAI_BASE_URL`,
 and set `PRICE_IN_PER_M` / `PRICE_OUT_PER_M` so the cost column is right.
 

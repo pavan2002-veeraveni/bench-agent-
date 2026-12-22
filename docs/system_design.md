@@ -309,7 +309,7 @@ flowchart LR
 |---|---|---|
 | `OPENAI_API_KEY` | *(required)* | API key for OpenAI, OpenRouter, or Groq |
 | `OPENAI_BASE_URL` | OpenAI default | Override for OpenRouter (`https://openrouter.ai/api/v1`) or Groq (`https://api.groq.com/openai/v1`) |
-| `AGENT_MODEL` | `gpt-6-luna` | Model identifier used by all agents and `bench.py` |
+| `AGENT_MODEL` | `gpt-4o-mini` | Model identifier used by all agents and `bench.py` |
 | `AGENT_MAX_TOKENS` | *(unset)* | Optional cap on completion tokens (prevents OpenRouter `402` max-token reservation errors) |
 | `PRICE_IN_PER_M` / `PRICE_OUT_PER_M` | `0.10` / `0.50` | USD per 1M input/output tokens for cost reporting |
 | `PORT` | `8000` | Web dashboard listening port |

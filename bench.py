@@ -23,9 +23,9 @@ import agent_ops
 from runtime import DEFAULT_MODEL, GUARDS, Agent, save_trace
 
 HERE = pathlib.Path(__file__).resolve().parent
-# USD per million tokens (gpt-6-luna list price, checked December 2026).
-PRICE_IN = float(os.environ.get("PRICE_IN_PER_M", "0.10"))
-PRICE_OUT = float(os.environ.get("PRICE_OUT_PER_M", "0.50"))
+# USD per million tokens (gpt-4o-mini list price).
+PRICE_IN = float(os.environ.get("PRICE_IN_PER_M", "0.15"))
+PRICE_OUT = float(os.environ.get("PRICE_OUT_PER_M", "0.60"))
 
 LABELS = {"doc_01.txt": "invoice", "doc_02.txt": "contract", "doc_03.txt": "other",
           "doc_04.txt": "invoice", "doc_05.txt": "contract", "doc_06.txt": "other",
