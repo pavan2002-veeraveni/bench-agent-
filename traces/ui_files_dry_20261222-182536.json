@@ -1,0 +1,19 @@
+{
+  "ok": false,
+  "answer": "APIStatusError: Error code: 402 - {'error': {'message': 'This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.', 'code': 402, 'metadata': {'reason': 'in_flight_budget_exhausted', 'limit_source': 'openrouter_in_flight_budget', 'remedy_hint': 'Retry after your in-flight requests settle (see the Retry-After header). Adding credits at https://openrouter.ai/settings/credits raises your in-flight budget, up to a capped ceiling.', 'headers': {'Retry-After': '120'}, 'provider_name': None}}, 'user_id': 'user_39pX1kdaU1GsuFPCpu7rpgz8AFj'}",
+  "steps": 1,
+  "stop": "api_error",
+  "secs": 0.53,
+  "prompt_tokens": 0,
+  "completion_tokens": 0,
+  "model": "openai/gpt-4.1-mini",
+  "guards": [
+    "schema_hint",
+    "list_tools",
+    "dedupe",
+    "require_observation",
+    "restate_goal"
+  ],
+  "goal": "Classify every file in the inbox, move each into its category folder, then write manifest.csv with one 'file,category' line per file.",
+  "trace": []
+}

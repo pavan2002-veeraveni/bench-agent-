@@ -1,0 +1,24 @@
+{
+  "ok": false,
+  "answer": "APIStatusError: Error code: 402 - {'error': {'message': 'This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.', 'code': 402, 'metadata': {'reason': 'in_flight_budget_exhausted', 'limit_source': 'openrouter_in_flight_budget', 'remedy_hint': 'Retry after your in-flight requests settle (see the Retry-After header). Adding credits at https://openrouter.ai/settings/credits raises your in-flight budget, up to a capped ceiling.', 'headers': {'Retry-After': '120'}, 'provider_name': None}}, 'user_id': 'user_39pX1kdaU1GsuFPCpu7rpgz8AFj'}",
+  "steps": 2,
+  "stop": "api_error",
+  "secs": 4.79,
+  "prompt_tokens": 190,
+  "completion_tokens": 67,
+  "model": "openai/gpt-4.1-mini",
+  "guards": [],
+  "goal": "Check https://httpbin.org/status/200, https://httpbin.org/status/503, https://api.github.com, then write the status report.",
+  "trace": [
+    {
+      "step": 1,
+      "thought": "I will check each URL in sequence, retrying once if the status is 500 or above or if there is an error. Then I will write the status report.",
+      "action": "http_get",
+      "args": {
+        "url": "https://httpbin.org/status/200"
+      },
+      "observation": "status=200 ms=1459 bytes=0",
+      "observation_source": "environment"
+    }
+  ]
+}

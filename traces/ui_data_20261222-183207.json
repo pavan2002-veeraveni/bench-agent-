@@ -1,0 +1,13 @@
+{
+  "ok": false,
+  "answer": "APIStatusError: Error code: 402 - {'error': {'message': 'This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.', 'code': 402, 'metadata': {'reason': 'in_flight_budget_exhausted', 'limit_source': 'openrouter_in_flight_budget', 'remedy_hint': 'Retry after your in-flight requests settle (see the Retry-After header). Adding credits at https://openrouter.ai/settings/credits raises your in-flight budget, up to a capped ceiling.', 'headers': {'Retry-After': '120'}, 'provider_name': None}}, 'user_id': 'user_39pX1kdaU1GsuFPCpu7rpgz8AFj'}",
+  "steps": 1,
+  "stop": "api_error",
+  "secs": 3.57,
+  "prompt_tokens": 0,
+  "completion_tokens": 0,
+  "model": "openai/gpt-4.1-mini",
+  "guards": [],
+  "goal": "Answer three questions, then save them with write_findings.\nQ1: Among orders in year 2025, which region has the highest total revenue, and how much?\nQ2: Among orders with more than 5 units, which category has the highest mean revenue, and what is it?\nQ3: Among orders with a discount above 0.15, which channel has the most orders, and how many?\nWrite exactly one line per question in the form 'Q1: <name> - <number>'.",
+  "trace": []
+}

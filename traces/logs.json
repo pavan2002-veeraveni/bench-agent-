@@ -1,0 +1,13 @@
+{
+  "ok": false,
+  "answer": "BadRequestError: Error code: 400 - {'error': {'message': 'Tool choice is none, but model called a tool', 'type': 'invalid_request_error', 'code': 'tool_use_failed', 'failed_generation': '{\"name\": \"count_by_service\", \"arguments\": {\"level\":\"ERROR\"}}'}}",
+  "steps": 1,
+  "stop": "api_error",
+  "secs": 3.31,
+  "prompt_tokens": 0,
+  "completion_tokens": 0,
+  "model": "openai/gpt-oss-20b",
+  "guards": [],
+  "goal": "Find which service logged the most ERROR lines and how many, then write an incident note containing a line 'TOP: <service> - <count>'.",
+  "trace": []
+}

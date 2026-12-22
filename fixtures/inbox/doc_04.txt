@@ -1,0 +1,7 @@
+Tax Invoice
+Ref: INV-2207
+Cloud hosting, November
+Subtotal 420.00
+Tax 75.60
+Total payable 495.60
+Please remit by 15 December.

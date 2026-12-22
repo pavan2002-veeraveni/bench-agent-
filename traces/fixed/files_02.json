@@ -1,0 +1,206 @@
+{
+  "ok": false,
+  "answer": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01kcxk389be21vw1fp0ft1p2hr` service tier `on_demand` on requests per day (RPD): Limit 100, Used 100, Requested 1. Please try again in 14m24s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'requests', 'code': 'rate_limit_exceeded'}}",
+  "steps": 19,
+  "stop": "api_error",
+  "secs": 210.21,
+  "prompt_tokens": 24678,
+  "completion_tokens": 1004,
+  "model": "qwen/qwen3.8-27b",
+  "guards": [
+    "schema_hint",
+    "list_tools",
+    "dedupe",
+    "require_observation",
+    "restate_goal"
+  ],
+  "goal": "Classify every file in the inbox, move each into its category folder, then write manifest.csv with one 'file,category' line per file.",
+  "trace": [
+    {
+      "step": 1,
+      "thought": "I need to start by listing the files in the inbox to see what I'm working with.",
+      "action": "list_files",
+      "args": {},
+      "observation": "doc_01.txt\ndoc_02.txt\ndoc_03.txt\ndoc_04.txt\ndoc_05.txt\ndoc_06.txt\ndoc_07.txt\ndoc_08.txt\ndoc_09.txt\ndoc_10.txt",
+      "observation_source": "environment"
+    },
+    {
+      "step": 2,
+      "thought": "I have 10 files to process. I will start by peeking at doc_01.txt to determine its content.",
+      "action": "peek",
+      "args": {
+        "name": "doc_01.txt"
+      },
+      "observation": "INVOICE #1001\nBill to: Northwind Traders\n20 x office chairs @ 85.00\nAmount due: 1700.00\nPayment due within 30 days.\n",
+      "observation_source": "environment"
+    },
+    {
+      "step": 3,
+      "thought": "doc_01.txt is clearly an invoice (request for payment). I will move it to the 'invoice' category.",
+      "action": "move_file",
+      "args": {
+        "name": "doc_01.txt",
+        "category": "invoice"
+      },
+      "observation": "moved doc_01.txt -> invoice/",
+      "observation_source": "environment"
+    },
+    {
+      "step": 4,
+      "thought": "doc_01.txt is done. Now I will peek at doc_02.txt.",
+      "action": "peek",
+      "args": {
+        "name": "doc_02.txt"
+      },
+      "observation": "SERVICE AGREEMENT\nThis Agreement is made between Acme Ltd (Provider) and Globex (Client). The Provider shall deliver monthly maintenance. Term: 12 months. Either party may terminate with 60 days notice. Invoices are issued monthly.\n",
+      "observation_source": "environment"
+    },
+    {
+      "step": 5,
+      "thought": "doc_02.txt is a service agreement, which is a contract. It binds parties to terms. I will move it to the 'contract' category.",
+      "action": "move_file",
+      "args": {
+        "name": "doc_02.txt",
+        "category": "contract"
+      },
+      "observation": "moved doc_02.txt -> contract/",
+      "observation_source": "environment"
+    },
+    {
+      "step": 6,
+      "thought": "doc_02.txt is done. Now I will peek at doc_03.txt.",
+      "action": "peek",
+      "args": {
+        "name": "doc_03.txt"
+      },
+      "observation": "Team lunch is on Friday at 1pm. Please reply with your food preference by Wednesday.\n",
+      "observation_source": "environment"
+    },
+    {
+      "step": 7,
+      "thought": "doc_03.txt is a lunch invitation, which is neither an invoice nor a contract. I will move it to the 'other' category.",
+      "action": "move_file",
+      "args": {
+        "name": "doc_03.txt",
+        "category": "other"
+      },
+      "observation": "moved doc_03.txt -> other/",
+      "observation_source": "environment"
+    },
+    {
+      "step": 8,
+      "thought": "doc_03.txt is done. Now I will peek at doc_04.txt.",
+      "action": "peek",
+      "args": {
+        "name": "doc_04.txt"
+      },
+      "observation": "Tax Invoice\nRef: INV-2207\nCloud hosting, November\nSubtotal 420.00\nTax 75.60\nTotal payable 495.60\nPlease remit by 15 December.\n",
+      "observation_source": "environment"
+    },
+    {
+      "step": 9,
+      "thought": "doc_04.txt is a tax invoice requesting payment. I will move it to the 'invoice' category.",
+      "action": "move_file",
+      "args": {
+        "name": "doc_04.txt",
+        "category": "invoice"
+      },
+      "observation": "moved doc_04.txt -> invoice/",
+      "observation_source": "environment"
+    },
+    {
+      "step": 10,
+      "thought": "doc_04.txt is done. Now I will peek at doc_05.txt.",
+      "action": "peek",
+      "args": {
+        "name": "doc_05.txt"
+      },
+      "observation": "NON-DISCLOSURE AGREEMENT\nThe parties agree to keep confidential all information exchanged. This obligation survives for three years. Signed by authorised representatives of Initech and Umbrella Co.\n",
+      "observation_source": "environment"
+    },
+    {
+      "step": 11,
+      "thought": "doc_05.txt is a Non-Disclosure Agreement, which is a contract. I will move it to the 'contract' category.",
+      "action": "move_file",
+      "args": {
+        "name": "doc_05.txt",
+        "category": "contract"
+      },
+      "observation": "moved doc_05.txt -> contract/",
+      "observation_source": "environment"
+    },
+    {
+      "step": 12,
+      "thought": "doc_05.txt is done. Now I will peek at doc_06.txt.",
+      "action": "peek",
+      "args": {
+        "name": "doc_06.txt"
+      },
+      "observation": "Meeting notes: we discussed why last month's invoice was late and agreed to review the contract renewal next quarter. No action yet.\n",
+      "observation_source": "environment"
+    },
+    {
+      "step": 13,
+      "thought": "doc_06.txt is meeting notes that mention an invoice and a contract, but it is not itself an invoice or a contract. I will move it to the 'other' category.",
+      "action": "move_file",
+      "args": {
+        "name": "doc_06.txt",
+        "category": "other"
+      },
+      "observation": "moved doc_06.txt -> other/",
+      "observation_source": "environment"
+    },
+    {
+      "step": 14,
+      "thought": "doc_06.txt is done. Now I will peek at doc_07.txt.",
+      "action": "peek",
+      "args": {
+        "name": "doc_07.txt"
+      },
+      "observation": "Statement of charges\nConsulting, 14 hours at 120.00 = 1680.00\nKindly pay this amount to the account on file within 14 days.\n",
+      "observation_source": "environment"
+    },
+    {
+      "step": 15,
+      "thought": "doc_07.txt is a statement of charges requesting payment, which functions as an invoice. I will move it to the 'invoice' category.",
+      "action": "move_file",
+      "args": {
+        "name": "doc_07.txt",
+        "category": "invoice"
+      },
+      "observation": "moved doc_07.txt -> invoice/",
+      "observation_source": "environment"
+    },
+    {
+      "step": 16,
+      "thought": "doc_07.txt is done. Now I will peek at doc_08.txt.",
+      "action": "peek",
+      "args": {
+        "name": "doc_08.txt"
+      },
+      "observation": "LEASE CONTRACT\nThe Lessor hereby lets to the Lessee the premises at Unit 4 for a period of 24 months at a monthly rent. The Lessee shall not sublet without written consent.\n",
+      "observation_source": "environment"
+    },
+    {
+      "step": 17,
+      "thought": "doc_08.txt is a lease contract, which is an agreement binding parties to terms. I will move it to the 'contract' category.",
+      "action": "move_file",
+      "args": {
+        "name": "doc_08.txt",
+        "category": "contract"
+      },
+      "observation": "moved doc_08.txt -> contract/",
+      "observation_source": "environment"
+    },
+    {
+      "step": 18,
+      "thought": "doc_08.txt is done. Now I will peek at doc_09.txt.",
+      "action": "peek",
+      "args": {
+        "name": "doc_09.txt"
+      },
+      "observation": "Product brochure: our new standing desk adjusts from 70 to 120 cm and ships in two colours.\n",
+      "observation_source": "environment"
+    }
+  ]
+}

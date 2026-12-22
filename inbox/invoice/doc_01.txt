@@ -1,0 +1,5 @@
+INVOICE #1001
+Bill to: Northwind Traders
+20 x office chairs @ 85.00
+Amount due: 1700.00
+Payment due within 30 days.

@@ -1,0 +1,19 @@
+{
+  "ok": false,
+  "answer": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01kcxk389be21vw1fp0ft1p2hr` service tier `on_demand` on requests per day (RPD): Limit 100, Used 100, Requested 1. Please try again in 14m24s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'requests', 'code': 'rate_limit_exceeded'}}",
+  "steps": 1,
+  "stop": "api_error",
+  "secs": 0.13,
+  "prompt_tokens": 0,
+  "completion_tokens": 0,
+  "model": "qwen/qwen3.8-27b",
+  "guards": [
+    "schema_hint",
+    "list_tools",
+    "dedupe",
+    "require_observation",
+    "restate_goal"
+  ],
+  "goal": "Check https://httpbin.org/status/200, https://httpbin.org/status/503, https://api.github.com, then write the status report.",
+  "trace": []
+}

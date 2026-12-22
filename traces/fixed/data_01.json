@@ -1,0 +1,19 @@
+{
+  "ok": false,
+  "answer": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01kcxk389be21vw1fp0ft1p2hr` service tier `on_demand` on requests per day (RPD): Limit 100, Used 100, Requested 1. Please try again in 14m24s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'requests', 'code': 'rate_limit_exceeded'}}",
+  "steps": 1,
+  "stop": "api_error",
+  "secs": 0.16,
+  "prompt_tokens": 0,
+  "completion_tokens": 0,
+  "model": "qwen/qwen3.8-27b",
+  "guards": [
+    "schema_hint",
+    "list_tools",
+    "dedupe",
+    "require_observation",
+    "restate_goal"
+  ],
+  "goal": "Answer three questions, then save them with write_findings.\nQ1: Among orders in year 2025, which region has the highest total revenue, and how much?\nQ2: Among orders with more than 5 units, which category has the highest mean revenue, and what is it?\nQ3: Among orders with a discount above 0.15, which channel has the most orders, and how many?\nWrite exactly one line per question in the form 'Q1: <name> - <number>'.",
+  "trace": []
+}

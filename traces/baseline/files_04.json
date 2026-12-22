@@ -1,0 +1,13 @@
+{
+  "ok": false,
+  "answer": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit', 'code': 429, 'metadata': {'headers': {'X-RateLimit-Limit': '50', 'X-RateLimit-Remaining': '0', 'X-RateLimit-Reset': '1797984000000'}, 'limit_source': 'openrouter_free_tier_daily', 'remedy_hint': 'Wait for the daily reset (see X-RateLimit-Reset), or purchase credits to raise your free-model daily limit.', 'provider_name': None}}, 'user_id': 'user_39pX1kdaU1GsuFPCpu7rpgz8AFj'}",
+  "steps": 1,
+  "stop": "api_error",
+  "secs": 2.01,
+  "prompt_tokens": 0,
+  "completion_tokens": 0,
+  "model": "nvidia/nemotron-3.5-super-vl:free",
+  "guards": [],
+  "goal": "Classify every file in the inbox, move each into its category folder, then write manifest.csv with one 'file,category' line per file.",
+  "trace": []
+}

@@ -1,0 +1,2 @@
+SERVICE AGREEMENT
+This Agreement is made between Acme Ltd (Provider) and Globex (Client). The Provider shall deliver monthly maintenance. Term: 12 months. Either party may terminate with 60 days notice. Invoices are issued monthly.

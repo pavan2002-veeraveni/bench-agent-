@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agent bench</title>
+<style>
+:root{--paper:#edf0f3;--sheet:#fff;--ink:#17212b;--muted:#566575;--line:#ccd4dc;
+  --blue:#2346c8;--ok:#176b43;--bad:#ad2b22;--warn:#8a5700}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 system-ui,"Segoe UI",sans-serif}
+header{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:baseline;justify-content:space-between;
+  padding:14px 24px;background:var(--ink);color:#fff}
+h1{font-size:20px;margin:0}h2{font-size:17px;margin:0 0 10px}
+header span{color:#b9c6d3}
+main{display:grid;grid-template-columns:300px minmax(0,1fr) 340px;gap:24px;padding:24px;align-items:start}
+@media(max-width:1100px){main{grid-template-columns:300px minmax(0,1fr)}aside{grid-column:1/-1}}
+@media(max-width:720px){main{grid-template-columns:minmax(0,1fr);padding:14px}}
+button,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:1px solid var(--line);background:var(--sheet);border-radius:4px;padding:7px 12px}
+button:disabled{opacity:.5;cursor:default}
+button.primary{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:600;width:100%}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+#agents{display:grid;border:1px solid var(--line);background:var(--sheet);margin-bottom:16px}
+#agents button{border:0;border-radius:0;text-align:left;border-left:4px solid transparent}
+#agents button[aria-pressed=true]{border-left-color:var(--blue);background:#e8ecfb;font-weight:600}
+textarea{width:100%;min-height:150px;padding:8px;border:1px solid var(--line);border-radius:4px;resize:vertical}
+label.check{display:flex;gap:8px;margin:8px 0;align-items:flex-start}
+.hint{color:var(--muted);font-size:13px;margin:4px 0 14px}
+#status{min-height:24px;margin-bottom:12px;font-weight:600;overflow-wrap:anywhere}
+#status.bad{color:var(--bad)}#status.ok{color:var(--ok)}
+ol{list-style:none;margin:0;padding:0}
+#trace li{position:relative;padding:0 0 18px 46px}
+#trace li::before{content:"";position:absolute;left:15px;top:30px;bottom:0;width:2px;background:var(--line)}
+#trace li:last-child::before{display:none}
+.node{position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;
+  background:var(--ok);color:#fff;font-weight:700}
+li.final .node{background:var(--blue)}li.denied .node{background:var(--warn)}li.failed .node{background:var(--bad)}
+.head{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;min-height:32px}
+.tool{font:600 14px ui-monospace,Consolas,monospace}
+.flag{font-size:13px;font-weight:600;color:var(--bad)}li.denied .flag{color:var(--warn)}
+.thought{margin:2px 0 6px;color:var(--muted)}
+pre{margin:6px 0;padding:8px 10px;background:var(--sheet);border:1px solid var(--line);border-radius:4px;
+  font:13px/1.45 ui-monospace,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;max-height:220px;overflow:auto}
+.empty{border:1px dashed var(--line);padding:28px;color:var(--muted)}
+section{margin-bottom:24px}
+ul{margin:0 0 8px;padding-left:18px}
+.wide{padding:0 24px 32px;overflow-x:auto}
+table{border-collapse:collapse;width:100%;background:var(--sheet);margin:10px 0;font-variant-numeric:tabular-nums}
+th,td{border:1px solid var(--line);padding:6px 10px;text-align:right}
+th:first-child,td:first-child,th:last-child,td:last-child{text-align:left}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header><h1>Agent bench</h1><span id="model"></span></header>
+<main>
+  <form id="form">
+    <div id="agents" role="group" aria-label="Agent"></div>
+    <label for="goal"><strong>Goal</strong></label>
+    <textarea id="goal"></textarea>
+    <p class="hint" id="tools"></p>
+    <label class="check" id="dryrow"><input type="checkbox" id="dry" checked> Dry run: log moves, change nothing</label>
+    <label class="check"><input type="checkbox" id="guards"> Apply the loop fixes</label>
+    <button class="primary" id="run">Run agent</button>
+    <p class="hint">A changed goal saves its output under traces/, so your submitted files stay as they are.</p>
+  </form>
+  <div>
+    <div id="status" role="status"></div>
+    <ol id="trace"></ol>
+    <div class="empty" id="empty">No run yet. Choose an agent and select “Run agent” to watch each step here.</div>
+  </div>
+  <aside>
+    <section id="inboxbox"><h2>Inbox</h2><div id="inbox"></div><button id="reset">Reset inbox</button></section>
+    <section><h2 id="outname">Output</h2><p class="hint" id="outtime"></p><pre id="output"></pre></section>
+  </aside>
+</main>
+<div class="wide">
+  <h2>Benchmark</h2>
+  <p class="hint">Each button runs the three assessed agents ten times each, using real model calls.</p>
+  <div class="row"><button id="baseline">Run baseline</button><button id="fixed">Run with fixes</button></div>
+  <pre id="log" hidden></pre>
+  <div id="results"></div>
+</div>
+<script>
+const $ = id => document.getElementById(id);
+// Model output and file contents are only ever inserted as text, never as HTML.
+const el = (tag, text, cls) => { const n = document.createElement(tag);
+  if (text !== undefined) n.textContent = text; if (cls) n.className = cls; return n; };
+let agents = [], current, polling, shown = "", haveResults = {};
+
+async function api(path, options = {}) {
+  const r = await fetch(path, {...options, headers: {"Content-Type": "application/json", "X-Agent-UI": "1"}});
+  const body = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(body.detail || `Request failed (${r.status})`);
+  return body;
+}
+function status(text, cls = "") { $("status").textContent = text; $("status").className = cls; }
+
+function choose(id) {
+  current = agents.find(a => a.id === id);
+  for (const b of $("agents").children) b.setAttribute("aria-pressed", b.dataset.id === id);
+  $("goal").value = current.goal;
+  $("tools").textContent = "Tools: " + current.tools.join(", ");
+  $("dryrow").hidden = $("inboxbox").hidden = id !== "files";
+  loadOutput(); if (id === "files") loadInbox();
+}
+async function loadOutput() {
+  const o = await api("/api/output/" + current.id);
+  $("outname").textContent = o.file;
+  $("outtime").textContent = o.text === null ? "" : "Last written " + o.modified;
+  $("output").textContent = o.text ?? "Not written yet.";
+}
+async function loadInbox(data) {
+  data = data || await api("/api/inbox");
+  $("inbox").replaceChildren(...Object.entries(data).flatMap(([folder, files]) => {
+    const list = el("ul"); list.append(...files.map(f => el("li", f)));
+    return [el("strong", `${folder} (${files.length})`), list];
+  }));
+}
+function step(e) {
+  const obs = e.observation || "";
+  const denied = obs.startsWith("denied");
+  const cls = e.failure ? "failed" : denied ? "denied" : e.action === "final" ? "final" : "";
+  const li = el("li", undefined, cls);
+  const head = el("div", undefined, "head");
+  const args = e.args && Object.keys(e.args).length ? " " + JSON.stringify(e.args) : "";
+  head.append(el("span", e.action || "unreadable reply", "tool"));
+  if (e.failure) head.append(el("span", e.failure.replaceAll("_", " "), "flag"));
+  else if (denied) head.append(el("span", "refused by the tool", "flag"));
+  li.append(el("span", e.step, "node"), head);
+  if (e.thought) li.append(el("p", e.thought, "thought"));
+  if (args) li.append(el("pre", args.trim()));
+  const out = e.observation || e.answer || e.raw;
+  if (out) li.append(el("pre", out));
+  return li;
+}
+function draw(s) {
+  if (s.kind === "bench") {
+    $("log").hidden = false; $("log").textContent = s.log.join("\n") || "Starting…";
+    return;
+  }
+  const key = JSON.stringify(s.trace);
+  if (key !== shown) { shown = key; $("trace").replaceChildren(...s.trace.map(step)); }
+  $("empty").hidden = s.trace.length > 0 || s.running;
+}
+function lock(on) { for (const id of ["run", "reset", "baseline", "fixed"]) $(id).disabled = on; }
+
+async function poll() {
+  let s;
+  try { s = await api("/api/state"); }
+  catch { status("Lost contact with server.py. Check that it is still running.", "bad"); polling = setTimeout(poll, 2000); return; }
+  draw(s); lock(s.running);
+  if (s.running) { status(s.kind === "bench" ? "Benchmark running…" : "Agent running…"); polling = setTimeout(poll, 700); return; }
+  if (s.error) status(s.error, "bad");
+  else if (s.result) status(s.result.ok
+    ? `Finished in ${s.result.steps} steps, ${s.result.secs}s, ${s.result.prompt_tokens + s.result.completion_tokens} tokens. Trace saved to ${s.result.saved_to}.`
+    : `Stopped: ${s.result.answer}. Trace saved to ${s.result.saved_to}.`, s.result.ok ? "ok" : "bad");
+  else if (s.kind === "bench") status("Benchmark finished.", "ok");
+  loadOutput(); loadInbox(); loadResults();
+}
+async function start(path, options) {
+  clearTimeout(polling); lock(true);
+  try { await api(path, {method: "POST", ...options}); shown = ""; poll(); }
+  catch (e) { status(e.message, "bad"); lock(false); }
+}
+async function loadResults() {
+  const data = haveResults = await api("/api/results");
+  const nodes = [];
+  for (const [tag, rows] of Object.entries(data)) {
+    const table = el("table");
+    const head = el("tr");
+    head.append(...["Agent", "Success", "Mean steps", "Mean seconds", "Mean tokens", "Cost per task (USD)", "Failures"].map(h => el("th", h)));
+    table.append(head, ...rows.map(r => { const tr = el("tr");
+      tr.append(...[r.agent, `${r.success}/${r.runs}`, r.steps, r.secs, r.tokens, r.cost.toFixed(6),
+        Object.entries(r.failures).map(([k, v]) => `${k.replaceAll("_", " ")}: ${v}`).join(", ") || "none"].map(v => el("td", v)));
+      return tr; }));
+    nodes.push(el("h2", tag === "fixed" ? "With fixes" : "Baseline"), table);
+  }
+  $("results").replaceChildren(...(nodes.length ? nodes : [el("p", "No benchmark results yet.", "hint")]));
+}
+
+$("form").addEventListener("submit", e => { e.preventDefault();
+  $("trace").replaceChildren();
+  start("/api/run", {body: JSON.stringify({agent: current.id, goal: $("goal").value,
+    dry_run: $("dry").checked, guards: $("guards").checked})}); });
+for (const tag of ["baseline", "fixed"]) $(tag).onclick = () => {
+  if (!haveResults[tag] || confirm(`This replaces your saved ${tag} results. Continue?`)) start("/api/bench/" + tag); };
+$("reset").onclick = async () => {
+  if (!confirm("Put all inbox files back to their starting state?")) return;
+  try { await loadInbox(await api("/api/inbox/reset", {method: "POST"})); status("Inbox reset.", "ok"); }
+  catch (e) { status(e.message, "bad"); }
+};
+(async () => {
+  const data = await api("/api/agents");
+  agents = data.agents;
+  $("model").textContent = "Model: " + data.model;
+  $("agents").append(...agents.map(a => { const b = el("button", a.title);
+    b.type = "button"; b.dataset.id = a.id; b.onclick = () => choose(a.id); return b; }));
+  choose("files"); loadResults(); poll();
+})();
+</script>
+</body>
+</html>
